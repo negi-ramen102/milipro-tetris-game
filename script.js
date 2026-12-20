@@ -16,3 +16,32 @@ const ctx    = canvas.getContext('2d');
 // キャンバスにサイズを適用
 canvas.width  = CANVAS_WIDTH;
 canvas.height = CANVAS_HEIGHT;
+
+// ゲーム画面の作成及び初期化
+let board = [];
+for (let y = 0; y = BOARD_HEIGHT; y++) {
+  board[y] = new Array(BOARD_WIDTH).fill(0);
+}
+
+function drawBoard() {
+  for (let y = 0; y < BOARD_HIEGHT; y++) {
+    for (let x = 0; x < BOARD_WIDTH; x++) {
+      if (board[y][x] !== 0) {
+        // xとyが0でなければボードへ描画
+        ctx.fillStyle = 'blue';
+        ctx.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+
+        //ブロックの境界線を描画
+        ctx.strokeStyle = '#000';
+        ctx.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+      }
+    }
+  }
+}
+
+// テスト
+board[5][5] = 1;
+board[6][5] = 1;
+
+// 描画関数を呼び出す
+drawBoard();
